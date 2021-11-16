@@ -32,7 +32,6 @@ public class JdbcCustomerService implements CustomerService {
                 "ON customer.id = account.customer_id " +
                 "WHERE customer.id = ?";
 
-        System.out.println(query);
         Customer customer = null;
         PreparedStatement statement = null;
 
