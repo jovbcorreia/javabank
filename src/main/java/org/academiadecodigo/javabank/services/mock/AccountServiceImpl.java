@@ -1,7 +1,7 @@
-package org.academiadecodigo.javabank.services;
+package org.academiadecodigo.javabank.services.mock;
 
 import org.academiadecodigo.javabank.model.account.Account;
-import org.academiadecodigo.javabank.model.account.AccountType;
+import org.academiadecodigo.javabank.services.AccountService;
 
 import java.util.Collections;
 import java.util.HashMap;
@@ -23,10 +23,15 @@ public class AccountServiceImpl implements AccountService {
         return accountMap.isEmpty() ? 1 : Collections.max(accountMap.keySet()) + 1;
     }
 
+    @Override
+    public Account get(Integer id) {
+        return null;
+    }
+
     /**
-     * @see AccountService#add(Account)
+     * @see AccountService#add(Account, Integer)
      */
-    public void add(Account account) {
+    public void add(Account account, Integer customerId) {
 
         if (account.getId() == null) {
             account.setId(getNextId());

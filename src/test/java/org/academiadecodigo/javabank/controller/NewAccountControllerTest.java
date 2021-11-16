@@ -17,11 +17,11 @@ import static org.mockito.Mockito.*;
 public class NewAccountControllerTest {
 
     private NewAccountController newAccountController;
-    private AccountFactory accountFactory;
     private AccountService accountService;
     private AuthService authService;
     private Customer customer;
     private View view;
+    private AccountFactory accountFactory;
 
     @Before
     public void setup() {
@@ -37,7 +37,6 @@ public class NewAccountControllerTest {
         when(authService.getAccessingCustomer()).thenReturn(customer);
 
         // wire them all
-        newAccountController.setAccountFactory(accountFactory);
         newAccountController.setAccountService(accountService);
         newAccountController.setAuthService(authService);
         newAccountController.setView(view);

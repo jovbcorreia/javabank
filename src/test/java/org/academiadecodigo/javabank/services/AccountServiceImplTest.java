@@ -1,7 +1,7 @@
 package org.academiadecodigo.javabank.services;
 
 import org.academiadecodigo.javabank.model.account.Account;
-import org.academiadecodigo.javabank.model.account.SavingsAccount;
+import org.academiadecodigo.javabank.services.mock.AccountServiceImpl;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -31,8 +31,8 @@ public class AccountServiceImplTest {
         // account2 has ID
         when(account2.getId()).thenReturn(5);
 
-        accountService.add(account1);
-        accountService.add(account2);
+        accountService.add(account1, 1);
+        accountService.add(account2, 2);
 
         // check if account service gave ID 1 to account1
         verify(account1, times(1)).setId(1);
@@ -50,7 +50,7 @@ public class AccountServiceImplTest {
         // add a mocked account to accountservice
         Account account = mock(Account.class);
         when(account.getId()).thenReturn(1);
-        accountService.add(account);
+        accountService.add(account, 2);
 
         // deposit 100
         accountService.deposit(1, amount);
@@ -69,8 +69,8 @@ public class AccountServiceImplTest {
         when(account1.getId()).thenReturn(1);
         when(account2.getId()).thenReturn(2);
 
-        accountService.add(account1);
-        accountService.add(account2);
+        accountService.add(account1,1);
+        accountService.add(account2,1);
 
         // account from which withdraw is allowed
         when(account1.canWithdraw()).thenReturn(true);
@@ -98,8 +98,8 @@ public class AccountServiceImplTest {
         when(account2.getId()).thenReturn(2);
         when(account2.canCredit(anyDouble())).thenReturn(true);
 
-        accountService.add(account1);
-        accountService.add(account2);
+        accountService.add(account1,1);
+        accountService.add(account2,1);
 
         // transfer 50 from account1 to account2
         accountService.transfer(1, 2, amount);
@@ -127,8 +127,8 @@ public class AccountServiceImplTest {
         when(account2.getId()).thenReturn(2);
         when(account2.canCredit(anyDouble())).thenReturn(true);
 
-        accountService.add(account1);
-        accountService.add(account2);
+        accountService.add(account1 ,1);
+        accountService.add(account2 ,1);
 
         // transfer 50 from account1 to account2
         accountService.transfer(1, 2, amount);

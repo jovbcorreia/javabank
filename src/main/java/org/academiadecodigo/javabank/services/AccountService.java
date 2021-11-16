@@ -8,11 +8,19 @@ import org.academiadecodigo.javabank.model.account.Account;
 public interface AccountService {
 
     /**
+     * gets an account by its id number
+     *
+     * @param id the id of the account to get
+     * @return the account with the given id
+     */
+    Account get(Integer id);
+
+    /**
      * Adds an account to the service
      *
      * @param account the account to add
      */
-    void add(Account account);
+    void add(Account account, Integer customerId);
 
     /**
      * Perform an {@link Account} deposit

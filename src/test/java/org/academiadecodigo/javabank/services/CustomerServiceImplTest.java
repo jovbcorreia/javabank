@@ -2,6 +2,7 @@ package org.academiadecodigo.javabank.services;
 
 import org.academiadecodigo.javabank.model.Customer;
 import org.academiadecodigo.javabank.model.account.Account;
+import org.academiadecodigo.javabank.services.mock.CustomerServiceImpl;
 import org.junit.Before;
 import org.junit.Test;
 
