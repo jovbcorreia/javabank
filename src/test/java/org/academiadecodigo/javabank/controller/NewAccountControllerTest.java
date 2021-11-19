@@ -17,11 +17,11 @@ import static org.mockito.Mockito.*;
 public class NewAccountControllerTest {
 
     private NewAccountController newAccountController;
+    private AccountFactory accountFactory;
     private AccountService accountService;
     private AuthService authService;
     private Customer customer;
     private View view;
-    private AccountFactory accountFactory;
 
     @Before
     public void setup() {
@@ -37,6 +37,7 @@ public class NewAccountControllerTest {
         when(authService.getAccessingCustomer()).thenReturn(customer);
 
         // wire them all
+        newAccountController.setAccountFactory(accountFactory);
         newAccountController.setAccountService(accountService);
         newAccountController.setAuthService(authService);
         newAccountController.setView(view);
@@ -53,6 +54,7 @@ public class NewAccountControllerTest {
         Account account = mock(Account.class);
         when(account.getId()).thenReturn(id);
         when(accountFactory.createAccount(any(AccountType.class))).thenReturn(account);
+        when(accountService.save(account)).thenReturn(account);
 
         // init the controller (which creates a new account)
         newAccountController.init();
@@ -69,6 +71,9 @@ public class NewAccountControllerTest {
 
         // check if new account ID matches mock account's ID
         assertEquals(id, (int) newAccountController.getNewAccountId());
+        int newAccountId = newAccountController.getNewAccountId();
+
+        assertEquals(newAccountId, id);
 
     }
 }

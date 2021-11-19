@@ -5,22 +5,7 @@ import org.academiadecodigo.javabank.model.account.Account;
 /**
  * Common interface for account services, provides methods to manage accounts and perform account transactions
  */
-public interface AccountService {
-
-    /**
-     * gets an account by its id number
-     *
-     * @param id the id of the account to get
-     * @return the account with the given id
-     */
-    Account get(Integer id);
-
-    /**
-     * Adds an account to the service
-     *
-     * @param account the account to add
-     */
-    void add(Account account, Integer customerId);
+public interface AccountService extends CRUDService<Account> {
 
     /**
      * Perform an {@link Account} deposit
@@ -28,7 +13,7 @@ public interface AccountService {
      * @param id     the id of the account
      * @param amount the amount to deposit
      */
-    void deposit(int id, double amount);
+    void deposit(Integer id, double amount);
 
     /**
      * Perform an {@link Account} withdrawal
@@ -36,7 +21,7 @@ public interface AccountService {
      * @param id     the id of the account
      * @param amount the amount to withdraw
      */
-    void withdraw(int id, double amount);
+    void withdraw(Integer id, double amount);
 
     /**
      * Performs a transfer between two {@link Account} if possible
@@ -45,6 +30,6 @@ public interface AccountService {
      * @param dstId  the destination account id
      * @param amount the amount to transfer
      */
-    void transfer(int srcId, int dstId, double amount);
+    void transfer(Integer srcId, Integer dstId, double amount);
 
 }

@@ -12,6 +12,7 @@ import org.academiadecodigo.javabank.view.NewAccountView;
 public class NewAccountController extends AbstractController {
 
     private Integer newAccountId;
+    private AccountFactory accountFactory;
     private AccountService accountService;
 
     /**
@@ -21,6 +22,15 @@ public class NewAccountController extends AbstractController {
      */
     public Integer getNewAccountId() {
         return newAccountId;
+    }
+
+    /**
+     * Sets the account factory
+     *
+     * @param accountFactory the account factory to set
+     */
+    public void setAccountFactory(AccountFactory accountFactory) {
+        this.accountFactory = accountFactory;
     }
 
     /**
@@ -40,19 +50,15 @@ public class NewAccountController extends AbstractController {
      */
     @Override
     public void init() {
-
         newAccountId = createAccount();
         super.init();
     }
 
     private int createAccount() {
 
-        Account newAccount = AccountFactory.createAccount(AccountType.CHECKING);
-
-        accountService.add(newAccount, authService.getAccessingCustomer().getId());
+        Account newAccount = accountFactory.createAccount(AccountType.CHECKING);
         authService.getAccessingCustomer().addAccount(newAccount);
-        System.out.println(newAccount);
-
-        return newAccount.getId();
+        Account account = accountService.save(newAccount);
+        return account.getId();
     }
 }
