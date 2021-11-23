@@ -4,3 +4,6 @@ out
 target
 dependency-reduced-pom.xml
 *.db
+.classpath                                                                            
+.project
+.settings/*
