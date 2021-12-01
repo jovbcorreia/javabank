@@ -60,7 +60,7 @@ public class CustomerController {
      * @param id the customer id
      * @return the view to render
      */
-    @RequestMapping(method = RequestMethod.GET, path = "{id}")
+    @RequestMapping(method = RequestMethod.GET, path = "{id}/delete")
     public String deleteCustomer(@PathVariable Integer id) {
         customerService.delete(id);
         return "redirect:/customer/list";
