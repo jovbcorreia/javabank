@@ -1,4 +1,4 @@
-package org.academiadecodigo.javabank.controller;
+package org.academiadecodigo.javabank.controller.web;
 
 import org.academiadecodigo.javabank.command.AccountDto;
 import org.academiadecodigo.javabank.command.CustomerDto;
@@ -6,11 +6,9 @@ import org.academiadecodigo.javabank.command.RecipientDto;
 import org.academiadecodigo.javabank.converters.AccountToAccountDto;
 import org.academiadecodigo.javabank.converters.CustomerDtoToCustomer;
 import org.academiadecodigo.javabank.converters.CustomerToCustomerDto;
-import org.academiadecodigo.javabank.converters.RecipientToRecipientDto;
 import org.academiadecodigo.javabank.persistence.model.Customer;
 import org.academiadecodigo.javabank.persistence.model.Recipient;
 import org.academiadecodigo.javabank.persistence.model.account.Account;
-import org.academiadecodigo.javabank.persistence.model.account.CheckingAccount;
 import org.academiadecodigo.javabank.services.CustomerService;
 import org.junit.Before;
 import org.junit.Test;
@@ -19,7 +17,6 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 import java.util.ArrayList;
-import java.util.LinkedList;
 import java.util.List;
 
 import static org.hamcrest.Matchers.*;
@@ -40,9 +37,6 @@ public class CustomerControllerTest {
 
     @Mock
     private CustomerDtoToCustomer customerDtoToCustomer;
-
-    @Mock
-    private RecipientToRecipientDto recipientToRecipientDto;
 
     @Mock
     private AccountToAccountDto accountToAccountDto;
@@ -121,23 +115,15 @@ public class CustomerControllerTest {
 
         when(accountToAccountDto.convert(ArgumentMatchers.<Account>anyList())).thenReturn(accountDtos);
 
-        List<RecipientDto> recipientDtos = new ArrayList<>();
-        recipientDtos.add(new RecipientDto());
-        recipientDtos.add(new RecipientDto());
-
-        when(recipientToRecipientDto.convert(ArgumentMatchers.<Recipient>anyList())).thenReturn(recipientDtos);
-
         mockMvc.perform(get("/customer/" + fakeId))
                 .andExpect(status().isOk())
                 .andExpect(view().name("customer/show"))
                 .andExpect(model().attribute("customer", equalTo(customerDto)))
-                .andExpect(model().attribute("accounts", equalTo(accountDtos)))
-                .andExpect(model().attribute("recipients", equalTo(recipientDtos)));
+                .andExpect(model().attribute("accounts", equalTo(accountDtos)));
 
         verify(customerService, times(1)).get(fakeId);
         verify(customerToCustomerDto).convert(customer);
         verify(accountToAccountDto).convert(ArgumentMatchers.<Account>anyList());
-        verify(recipientToRecipientDto).convert(ArgumentMatchers.<Recipient>anyList());
 
     }
 
@@ -180,6 +166,13 @@ public class CustomerControllerTest {
         String phone = "999888";
         String email = "mail@gmail.com";
 
+        CustomerDto customerDto = new CustomerDto();
+
+        customerDto.setFirstName(firstName);
+        customerDto.setLastName(lastName);
+        customerDto.setPhone(phone);
+        customerDto.setEmail(email);
+
         Customer customer = new Customer();
         customer.setId(fakeID);
         customer.setFirstName(firstName);
@@ -191,7 +184,7 @@ public class CustomerControllerTest {
         when(customerService.save(ArgumentMatchers.any(Customer.class))).thenReturn(customer);
 
         mockMvc.perform(post("/customer")
-                //added action parameter to post so spring can use the right method to process this request
+                //Action parameter to post so spring can use the right method to process this request
                 .param("action", "save")
                 .param("id", fakeID.toString())
                 .param("firstName", firstName)
@@ -199,7 +192,7 @@ public class CustomerControllerTest {
                 .param("email", email)
                 .param("phone", phone))
                 // for debugging
-                //.andDo(print())
+                // .andDo(print())
                 .andExpect(status().is3xxRedirection());
 
         //verify properties of bound command object
@@ -219,7 +212,7 @@ public class CustomerControllerTest {
     @Test
     public void testSaveCustomerCancel() throws Exception {
         mockMvc.perform(post("/customer/")
-                //added action parameter to post so spring can use the right method to process this request
+                //Action parameter to post so spring can use the right method to process this request
                 .param("action", "cancel"))
                 .andDo(print())
                 .andExpect(status().is3xxRedirection());

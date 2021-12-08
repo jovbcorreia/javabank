@@ -1,4 +1,4 @@
-package org.academiadecodigo.javabank.persistence.model.account;
+package org.academiadecodigo.javabank.persistence.account;
 
 import org.academiadecodigo.javabank.persistence.model.account.SavingsAccount;
 import org.junit.Before;
